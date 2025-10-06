@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IPL</title>
+    <link rel="icon" href="115-1152511_indian-premier-league-ipl-2018-logo-png.png">
+    <style>
+      body{
+        font-size:large;
+        background-image: url("1742303635_2025_Thumbnail.avif");
+        background-size: cover;
+        background-attachment: fixed;
+      }
+      .registration-box{
+        background-color: rgba(255, 255, 255, 0.9); 
+        width: 500px;
+        margin: 40px auto;
+        padding: 25px;
+        border-radius: 12px;
+        font-style: italic;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      }
+      table{
+        width: 100%;
+      }
+      
+      #result-box{
+        width: 500px;
+        margin: 20px auto;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 12px;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        display: none; /* hidden until form is submitted */
+      }
+    </style>
+</head> 
+<body>
+   
+<center>
+    <h1 style="color:white;">IPL REGISTRATION FORM</h1>
+    <p style="color:white;"><b>IPL 2026 | Player Registration | Team Updates</b></p>
+    <p style="color:white;">Welcome to the official IPL 2026 Registration Portal. Register now to showcase your talent and become a part of the biggest T20 cricket league in the world! 🏏</p>
+</center>
+
+<div class ="registration-box">
+    <center>
+        <hr>
+        <h2>Player Registration Form</h2>
+        <form id="iplForm">
+            <table>
+                <tr>
+                    <td>Full Name:</td>
+                    <td><input type="text" id="name" name="name" required></td>
+                </tr>
+                <tr>
+                    <td>Age:</td>
+                    <td><input type="number" id="age" name="age" required></td>
+                </tr>
+                <tr>
+                    <td>Gender:</td>
+                    <td>
+                        <input type="radio" name="gender" value="Male" required> Male
+                        <input type="radio" name="gender" value="Female"> Female
+                    </td>
+                </tr>
+                <tr>
+                    <td>Email:</td>
+                    <td><input type="email" id="email" required></td>
+                </tr>
+                <tr>
+                    <td>Phone Number:</td>
+                    <td><input type="number" id="phone" required></td>
+                </tr>
+                <tr>
+                    <td>Playing Role:</td>
+                    <td>
+                        <select name="role" id="role" required>
+                            <option value="">-- Select Role --</option>
+                            <option>Batsman</option>
+                            <option>Bowler</option>
+                            <option>All-Rounder</option>
+                            <option>Wicket-Keeper</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Preferred Team:</td>
+                    <td>
+                        <select name="team" id="team">
+                            <option value="">-- Select Team --</option>
+                            <option>Chennai Super Kings</option>
+                            <option>Mumbai Indians</option>
+                            <option>Royal Challengers Bangalore</option>
+                            <option>Kolkata Knight Riders</option>
+                            <option>Delhi Capitals</option>
+                            <option>Rajasthan Royals</option>
+                            <option>Punjab Kings</option>
+                            <option>Sunrisers Hyderabad</option>
+                            <option>Lucknow Super Giants</option>
+                            <option>Gujarat Titans</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Upload Your Profile Photo:</td>
+                    <td><input type="file" name="photo" accept="image/*" required></td>
+                </tr>
+                <tr>
+                    <td>Upload Cricket Resume:</td>
+                    <td><input type="file" name="resume" accept=".pdf,.doc,.docx"></td>
+                </tr>
+                <tr>
+                    <td><input type="reset"></td>
+                    <td><input type="submit" value="Register"></td>
+                </tr>
+            </table>
+        </form>
+    </center>
+</div>
+
+
+<div id="result-box">
+  <h2>✅ Registration Successful!</h2>
+  <p>Thank you for registering for IPL 2026. Our team will contact you soon.</p>
+</div>
+
+<script>
+document.getElementById("iplForm").addEventListener("submit", function(event){
+    event.preventDefault(); 
+
+   
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+    let email = document.getElementById("email").value;
+    let phone = document.getElementById("phone").value;
+    let role = document.getElementById("role").value;
+    let team = document.getElementById("team").value;
+
+    
+    if(!/^\d{10}$/.test(phone)){
+        alert("❌ Phone number must be 10 digits.");
+        return;
+    }
+    if(!email.includes("@")){
+        alert("❌ Please enter a valid email.");
+        return;
+    }
+
+    document.getElementById("result-box").style.display = "block";
+
+    
+    this.reset();
+});
+</script>
+
+</body>
+</html>
